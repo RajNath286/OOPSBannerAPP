@@ -148,7 +148,7 @@ class OOPSBannerApp {
     }
 } */
 
-    import java.util.HashMap;
+    /*  import java.util.HashMap;
 import java.util.Map;
 
 public class OOPSBannerApp {
@@ -238,5 +238,98 @@ public class OOPSBannerApp {
         public CharacterPattern getPattern(char ch) {
             return patternMap.get(ch);
         }
+    }
+}*/
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class OOPSBannerApp {
+
+    static class BannerRepository {
+
+        private Map<Character, String[]> patternMap;
+
+        public BannerRepository() {
+            patternMap = new HashMap<>();
+            loadPatterns();
+        }
+
+        private void loadPatterns() {
+
+            patternMap.put('O', new String[]{
+                    " ***** ",
+                    "*     *",
+                    "*     *",
+                    "*     *",
+                    " ***** "
+            });
+
+            patternMap.put('P', new String[]{
+                    " ***** ",
+                    "*     *",
+                    " ***** ",
+                    "*      ",
+                    "*      "
+            });
+
+            patternMap.put('S', new String[]{
+                    " ***** ",
+                    "*      ",
+                    " ***** ",
+                    "      *",
+                    " ***** "
+            });
+        }
+
+        public String[] getPattern(char ch) {
+            return patternMap.get(Character.toUpperCase(ch));
+        }
+    }
+    static class BannerService {
+
+        private BannerRepository repository;
+
+        public BannerService(BannerRepository repository) {
+            this.repository = repository;
+        }
+
+        public void printBanner(String word) {
+
+            word = word.toUpperCase();
+            int height = 5;
+
+            for (int row = 0; row < height; row++) {
+
+                for (int i = 0; i < word.length(); i++) {
+
+                    String[] pattern = repository.getPattern(word.charAt(i));
+
+                    if (pattern != null) {
+                        System.out.print(pattern[row] + "  ");
+                    } else {
+                        System.out.print("       ");
+                    }
+                }
+
+                System.out.println();
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        BannerRepository repository = new BannerRepository();
+        BannerService service = new BannerService(repository);
+
+        System.out.print("Enter a word: ");
+        String word = sc.nextLine();
+
+        service.printBanner(word);
+
+        sc.close();
     }
 }
