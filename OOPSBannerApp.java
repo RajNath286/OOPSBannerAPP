@@ -75,7 +75,7 @@ class OOPSBannerApp {
     }
 } */
 
-    public class OOPSBannerApp {
+    /*public class OOPSBannerApp {
 
     public static void main(String[] args) {
 
@@ -88,6 +88,62 @@ class OOPSBannerApp {
 
         for (String line : banner) {
             System.out.println(line);
+        }
+    }
+}*/
+
+public class OOPSBannerApp {
+
+    public static void main(String[] args) {
+
+        String[][] banner = {
+                buildO(),
+                buildO(),   
+                buildP(),
+                buildS()
+        };
+        printBanner(banner);
+    }
+
+    public static String[] buildO() {
+        return new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        };
+    }
+
+    public static String[] buildP() {
+        return new String[]{
+                "****** ",
+                "*     *",
+                "****** ",
+                "*      ",
+                "*      "
+        };
+    }
+
+    public static String[] buildS() {
+        return new String[]{
+                " ***** ",
+                "*      ",
+                " ***** ",
+                "      *",
+                " ***** "
+        };
+    }
+
+    public static void printBanner(String[][] letters) {
+
+        int rows = letters[0].length;
+
+        for (int i = 0; i < rows; i++) {
+            for (String[] letter : letters) {
+                System.out.print(letter[i] + "  ");
+            }
+            System.out.println();
         }
     }
 }
