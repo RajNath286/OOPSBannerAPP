@@ -92,7 +92,7 @@ class OOPSBannerApp {
     }
 }*/
 
-public class OOPSBannerApp {
+/* public class OOPSBannerApp {
 
     public static void main(String[] args) {
 
@@ -144,6 +144,99 @@ public class OOPSBannerApp {
                 System.out.print(letter[i] + "  ");
             }
             System.out.println();
+        }
+    }
+} */
+
+    import java.util.HashMap;
+import java.util.Map;
+
+public class OOPSBannerApp {
+
+    public static void main(String[] args) {
+
+        String word = "OOPS";
+
+        CharacterPatternMap patternMap = new CharacterPatternMap();
+
+        printBanner(word, patternMap);
+    }
+
+    public static void printBanner(String word, CharacterPatternMap map) {
+
+        int rows = map.getPattern('O').getPattern().length;
+
+        for (int i = 0; i < rows; i++) {
+
+            StringBuilder line = new StringBuilder();
+
+            for (char ch : word.toCharArray()) {
+                CharacterPattern cp = map.getPattern(ch);
+                line.append(cp.getPattern()[i]).append("  ");
+            }
+
+            System.out.println(line);
+        }
+    }
+
+
+    static class CharacterPattern {
+
+        private char character;
+        private String[] pattern;
+
+        public CharacterPattern(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
+        }
+    }
+
+    static class CharacterPatternMap {
+
+        private Map<Character, CharacterPattern> patternMap;
+
+        public CharacterPatternMap() {
+            patternMap = new HashMap<>();
+            initializePatterns();
+        }
+
+        private void initializePatterns() {
+
+            patternMap.put('O', new CharacterPattern('O', new String[]{
+                    " ***** ",
+                    "*     *",
+                    "*     *",
+                    "*     *",
+                    " ***** "
+            }));
+
+            patternMap.put('P', new CharacterPattern('P', new String[]{
+                    "****** ",
+                    "*     *",
+                    "****** ",
+                    "*      ",
+                    "*      "
+            }));
+
+            patternMap.put('S', new CharacterPattern('S', new String[]{
+                    " ***** ",
+                    "*      ",
+                    " ***** ",
+                    "      *",
+                    " ***** "
+            }));
+        }
+
+        public CharacterPattern getPattern(char ch) {
+            return patternMap.get(ch);
         }
     }
 }
