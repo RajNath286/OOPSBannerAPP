@@ -54,7 +54,7 @@ class OOPSBannerApp {
 }
     */
 
-class OOPSBannerApp 
+ /*class OOPSBannerApp 
 {
     public static void main() 
     {
@@ -71,6 +71,23 @@ class OOPSBannerApp
         for (int i = 0; i < banner.length; i++) 
         {
             System.out.println(banner[i]);
+        }
+    }
+} */
+
+    public class OOPSBannerApp {
+
+    public static void main(String[] args) {
+
+        String[] banner = {
+                String.join("", "*","*","*","*","*","*","*","*"),
+                String.join("", "*"," ","O","O","P","S"," ","*"),
+                String.join("", "*"," "," "," "," "," "," ","*"),
+                String.join("", "*","*","*","*","*","*","*","*")
+        };
+
+        for (String line : banner) {
+            System.out.println(line);
         }
     }
 }
